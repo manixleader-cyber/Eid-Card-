@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eid Mubarak Jia ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #1a1a2e, #0f3460);
+  color: white;
+  overflow: hidden;
+  text-align: center;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+#text {
+  font-size: 28px;
+  min-height: 120px;
+}
+
+.options {
+  margin-top: 20px;
+}
+
+.option {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 20px;
+  background: #ff4d6d;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+}
+
+.option:hover {
+  transform: scale(1.1);
+}
+
+#nextBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: gold;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  animation: float 2s linear;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-200px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+  <div id="text"></div>
+  <div class="options" id="options"></div>
+  <button id="nextBtn" onclick="nextSlide()">Next ❤️</button>
+</div>
+
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+let i = 0;
+
+const slides = [
+
+"Eid Mubarak Jia ❤️",
+"Assalam o Alaikum meri jaan ❤️",
+"Aaj Eid ka din hai...",
+
+{
+q:"Main kya soch raha hoon?",
+o:["Biryani 🍗","Eidi 💰","Tum ❤️"],
+c:2
+},
+
+"Tum hi meri sab se pyari soch ho ❤️",
+"Meri Eid tum se hi complete hoti hai...",
+
+{
+q:"Meri Eid kab complete hoti hai?",
+o:["Jab sota hoon 😴","Jab net jaye 📵","Jab tum ho ❤️"],
+c:2
+},
+
+"Tum kam baat karti ho...",
+"Lekin phir bhi bohat pyari ho ❤️",
+
+{
+q:"Tum special kyun ho?",
+o:["Pata nahi 🤷","Aadat 😄","Dil se ❤️"],
+c:2
+},
+
+"Main janta hoon tum shy ho...",
+"Par tumhari simplicity hi best hai ❤️",
+
+{
+q:"Kya tum meri life ka hissa rehna chahti ho?",
+o:["Nahi 😜","Sochungi 🤔","Haan ❤️"],
+c:2
+},
+
+"Ek choti si baat kahun 😊",
+"Tum har style mein khoobsurat lagti ho 😍",
+
+{
+q:"Kya tum kabhi choti si nthli try karogi? 😊",
+o:["Bilkul nahi 😜","Shayad 😄","Tumhare liye ❤️"],
+c:2
+},
+
+"Lekin jo tumhein pasand ho wahi best hai ❤️",
+"Main sirf tumhein khush dekhna chahta hoon...",
+
+{
+q:"Kya tum meri khushi ho?",
+o:["Nahi 😄","Thori 😅","Haan ❤️"],
+c:2
+},
+
+"Main har Eid tumhare saath chahta hoon...",
+"Hamesha ke liye ❤️",
+
+{
+q:"Kya tum bhi ye chahti ho?",
+o:["Nahi 😜","Dekhenge 😄","Haan ❤️"],
+c:2
+},
+
+"Tum meri sab se pyari Eidi ho 🎁",
+
+{
+q:"Main kya kehna chahta hoon?",
+o:["Bye 😜","Good Night 😄","I Love You ❤️"],
+c:2
+},
+
+// FINAL LONG MESSAGE
+{
+final:true,
+text:`Eid Mubarak Jia ❤️
+
+Is Eid par main bas itna kehna chahta hoon ke tum meri zindagi ki sab se khoobsurat khushi ho.
+
+Tumhari muskurahat meri sab se badi taqat hai, aur tumhari har choti si baat mere dil ko sukoon deti hai.
+
+Mujhe pata hai ke tum zyada express nahi karti, lekin main tumhein samajhta hoon… aur shayad isi liye tum mujhe aur bhi zyada pasand ho.
+
+Main bas itna chahta hoon ke har Eid, har khushi, har lamha hum dono saath share karein.
+
+Main hamesha tumhare saath rehna chahta hoon, tumhein khush dekhna chahta hoon, aur tumhari har choti si smile ka reason banna chahta hoon.
+
+Agar kabhi main tumhein tang karun ya zyada bolun, to samajh lena ke wo sab sirf is liye hai kyun ke main tum se bohat zyada pyaar karta hoon ❤️
+
+Tum meri dua ho, meri khushi ho, meri Eid ho…
+
+Eid Mubarak Jia ❤️`
+}
+
+];
+
+function typeText(text, el, speed=40){
+  el.innerHTML="";
+  let j=0;
+  let interval=setInterval(()=>{
+    el.innerHTML += text[j];
+    j++;
+    if(j>=text.length) clearInterval(interval);
+  }, speed);
+}
+
+function showSlide(){
+  let slide = slides[i];
+  let textDiv = document.getElementById("text");
+  let optDiv = document.getElementById("options");
+
+  optDiv.innerHTML="";
+
+  if(typeof slide === "string"){
+    typeText(slide, textDiv);
+    document.getElementById("nextBtn").style.display="inline-block";
+  }
+
+  else if(slide.q){
+    typeText(slide.q, textDiv);
+    document.getElementById("nextBtn").style.display="none";
+
+    slide.o.forEach((op, index)=>{
+      let btn = document.createElement("div");
+      btn.className="option";
+      btn.innerText=op;
+
+      if(index !== slide.c){
+        btn.onmouseover=()=>{
+          btn.style.position="absolute";
+          btn.style.top=Math.random()*80+"%";
+          btn.style.left=Math.random()*80+"%";
+        }
+      } else {
+        btn.onclick=()=>{
+          createHearts();
+          nextSlide();
+        }
+      }
+
+      optDiv.appendChild(btn);
+    });
+  }
+
+  else if(slide.final){
+    typeText(slide.text, textDiv, 20);
+    document.getElementById("nextBtn").style.display="none";
+    document.body.style.background="black";
+    createHearts(true);
+  }
+}
+
+function nextSlide(){
+  i++;
+  if(i<slides.length){
+    showSlide();
+  }
+}
+
+function createHearts(big=false){
+  for(let k=0;k<(big?30:10);k++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.top="80%";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+
+showSlide();
+</script>
+
+</body>
+</html>
